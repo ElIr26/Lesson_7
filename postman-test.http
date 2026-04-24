@@ -1,0 +1,136 @@
+### 1. GET Request
+
+GET https://postman-echo.com/get?foo1=bar1&foo2=bar2
+
+> {%
+    client.test("GET: статус 200", function() {
+        client.assert(response.status === 200);
+    });
+
+    client.test("GET: проверка параметров", function() {
+        const data = response.body;
+        client.assert(data.args.foo1 === "bar1");
+        client.assert(data.args.foo2 === "bar2");
+    });
+%}
+
+### 2. GET Request Woops
+
+GET https://postman-echo.com/get?foo1=bar1&foo2=bar2&I_want=woops
+
+> {%
+    client.test("GET Woops: статус 200", function() {
+        client.assert(response.status === 200);
+    });
+
+    client.test("GET Woops: проверка всех параметров", function() {
+        const data = response.body;
+        client.assert(data.args.foo1 === "bar1");
+        client.assert(data.args.foo2 === "bar2");
+        client.assert(data.args.I_want === "woops");
+    });
+%}
+
+### 3. POST Raw JSON
+
+POST https://postman-echo.com/post
+Content-Type: application/json
+
+{
+  "name": "Irina",
+  "message": "Hello from IDEA"
+}
+
+> {%
+    client.test("POST: статус 200", function() {
+        client.assert(response.status === 200);
+    });
+
+    client.test("POST: проверка тела", function() {
+        const data = response.body;
+        client.assert(data.json.name === "Irina");
+        client.assert(data.json.message === "Hello from IDEA");
+    });
+%}
+
+### 4. POST Form Data
+
+POST https://postman-echo.com/post
+Content-Type: application/x-www-form-urlencoded
+
+username=irina_test&password=secret123&remember=true
+
+> {%
+    client.test("POST Form Data: статус 200", function() {
+        client.assert(response.status === 200);
+    });
+
+    client.test("POST Form Data: проверка формы", function() {
+        const data = response.body;
+        client.assert(data.form.username === "irina_test");
+        client.assert(data.form.password === "secret123");
+        client.assert(data.form.remember === "true");
+    });
+%}
+
+### 5. PUT Request
+
+PUT https://postman-echo.com/put
+Content-Type: application/json
+
+{
+  "id": 1,
+  "status": "updated"
+}
+
+> {%
+    client.test("PUT: статус 200", function() {
+        client.assert(response.status === 200);
+    });
+
+    client.test("PUT: проверка данных", function() {
+        const data = response.body;
+        client.assert(data.json.id === 1);
+        client.assert(data.json.status === "updated");
+    });
+%}
+
+### 6. PATCH Request
+
+PATCH https://postman-echo.com/patch
+Content-Type: application/json
+
+{
+  "field": "patched_value"
+}
+
+> {%
+    client.test("PATCH: статус 200", function() {
+        client.assert(response.status === 200);
+    });
+
+    client.test("PATCH: проверка", function() {
+        const data = response.body;
+        client.assert(data.json.field === "patched_value");
+    });
+%}
+
+### 7. DELETE Request
+
+DELETE https://postman-echo.com/delete
+Content-Type: application/json
+
+{
+  "id": 42
+}
+
+> {%
+    client.test("DELETE: статус 200", function() {
+        client.assert(response.status === 200);
+    });
+
+    client.test("DELETE: проверка", function() {
+        const data = response.body;
+        client.assert(data.json.id === 42);
+    });
+%}
